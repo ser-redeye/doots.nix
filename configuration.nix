@@ -83,6 +83,9 @@
     packages = with pkgs; [
     #  thunderbird
     ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKB01VUy8fCwhf/BENnS8oQR2E00lzvjuBEgrlnUy+Bn redeye-ed25519@dionysus"
+    ];
   };
 
   # Install firefox.
@@ -108,8 +111,28 @@
 
   # List services that you want to enable:
 
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  # Enable OpenSSH daemon
+  services.openssh = {
+    enable = true;
+    openFirewall = true;
+    settings = {
+      X11Forwarding = true;
+      AllowUsers = [ "redeye" ];
+      PermitRootLogin = "no";
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
+  };
+
+  # Enable Avahi for mDNS support
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    publish = {
+      enable = true;
+      addresses = true;
+    };
+  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
