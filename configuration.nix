@@ -45,19 +45,6 @@
     LC_TIME = "en_IN";
   };
 
-  # Enable the GNOME Desktop Environment.
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
-
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
-
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
@@ -87,9 +74,6 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKB01VUy8fCwhf/BENnS8oQR2E00lzvjuBEgrlnUy+Bn redeye-ed25519@dionysus"
     ];
   };
-
-  # Install firefox.
-  programs.firefox.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
