@@ -93,6 +93,13 @@
   #   enableSSHSupport = true;
   # };
 
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend";
+    HandleLidSwitchExternalPower = "ignore";
+    HandleLidSwitchDocked = "ignore";
+    HandlePowerKey = "suspend";
+  };
+
   # List services that you want to enable:
 
   # Enable OpenSSH daemon
