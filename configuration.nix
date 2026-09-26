@@ -17,6 +17,15 @@
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  # Use Zswap
+  boot.zswap = {
+    enable = true;
+    maxPoolPercent = 20;
+    shrinkerEnabled = true;
+    compressor = "zstd";
+    acceptThresholdPercent = 90;
+  };
+
   # Create and use a swapfile of 24GB
   swapDevices = [{
     device = "/swap/swapfile";
