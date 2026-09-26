@@ -68,6 +68,16 @@
     LC_TIME = "en_IN";
   };
 
+  # Enable automatic btrfs scrubbing
+  # NOTE: By default, autoscrub will scrub all detected btrfs mount points.
+  # However, in case of mounted nested subvolumes (like this) scrubing the top
+  # most one is sufficient.
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+    fileSystems = [ "/" ];
+  };
+
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
