@@ -17,6 +17,14 @@
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  # Use compression on btrfs subvolumes
+  fileSystems = {
+    "/".options = [ "compress=zstd" ];
+    "/nix".options = [ "compress=zstd" "noatime" ];
+    "/home".options = [ "compress=zstd" ];
+    "/swap".options = [ "noatime" ];
+  };
+
   # Use Zswap
   boot.zswap = {
     enable = true;
