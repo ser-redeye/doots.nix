@@ -17,6 +17,12 @@
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  # Create and use a swapfile of 24GB
+  swapDevices = [{
+    device = "/swap/swapfile";
+    size = 24*1024;
+  }];
+
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 

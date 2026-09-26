@@ -18,16 +18,16 @@
       fsType = "btrfs";
     };
 
-  fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/bd6d9e90-0f82-4624-b6c3-ed60403b35de";
-      fsType = "btrfs";
-      options = [ "subvol=home" ];
-    };
-
   fileSystems."/nix" =
     { device = "/dev/disk/by-uuid/bd6d9e90-0f82-4624-b6c3-ed60403b35de";
       fsType = "btrfs";
       options = [ "subvol=nix" ];
+    };
+
+  fileSystems."/home" =
+    { device = "/dev/disk/by-uuid/bd6d9e90-0f82-4624-b6c3-ed60403b35de";
+      fsType = "btrfs";
+      options = [ "subvol=home" ];
     };
 
   fileSystems."/boot" =
@@ -36,9 +36,13 @@
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-  swapDevices =
-    [ { device = "/dev/disk/by-uuid/eccf556c-8dca-4c64-9aba-441909ec90cc"; }
-    ];
+  fileSystems."/swap" =
+    { device = "/dev/disk/by-uuid/bd6d9e90-0f82-4624-b6c3-ed60403b35de";
+      fsType = "btrfs";
+      options = [ "subvol=swap" ];
+    };
+
+  swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
