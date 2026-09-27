@@ -159,11 +159,30 @@
     };
   };
 
+  networking.nftables.enable = true;
+
+  services.tailscale.enable = true;
+  # INFO: Instead of nftables, Tailscale uses iptables by default!
+  # With `TS_DEBUG_FIREWALL_MODE` as `auto` will pick nftables if available
+  # based on tailscale internal heuristics else fallbacks to iptables.
+  # It's a temporary measure till tailscale supports nftables by default.
+  #
+  # Refer to [Firewall-Mode](https://tailscale.com/docs/features/firewall-mode#heuristic) for more info.
+  systemd.services.tailscaled.serviceConfig.Environment = [
+    "TS_DEBUG_FIREWALL_MODE=auto"
+  ];
+
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
+
+  ## Enable to debug firewall issues
+  # networking.firewall.logRefusedConnections = true;
+  # networking.firewall.logRefusedPackets = true;
+  # networking.firewall.logRefusedUnicastsOnly = true;
+  # networking.firewall.logReversePathDrops = true;
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
