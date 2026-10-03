@@ -139,7 +139,7 @@
 
   # List services that you want to enable:
 
-  # Enable OpenSSH daemon
+  # Enable OpenSSH daemon & Agent
   services.openssh = {
     enable = true;
     openFirewall = true;
@@ -151,6 +151,7 @@
       KbdInteractiveAuthentication = false;
     };
   };
+  programs.ssh.startAgent = true;
 
   # Enable Avahi for mDNS support
   services.avahi = {
