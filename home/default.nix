@@ -34,6 +34,7 @@
   imports = [
     ./programs/zsh.nix
     ./programs/git.nix
+    ./programs/starship.nix
     ./programs/delta
   ];
 
