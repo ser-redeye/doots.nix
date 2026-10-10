@@ -4,6 +4,14 @@
   home.username = "redeye";
   home.homeDirectory = "/home/redeye";
 
+  xdg = {
+    # Let home-manager manage XDG
+    enable = true;
+    localBinInPath = true;
+  };
+  # Enables home-manager modules to prefer XDG dirs.
+  home.preferXdgDirectories = true;
+
   # Packages that should be installed to the user profile.
   home.packages = with pkgs; [
     delta
