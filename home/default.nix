@@ -37,6 +37,7 @@
     ./programs/starship.nix
     ./programs/delta
     ./programs/zoxide.nix
+    ./programs/fzf.nix
   ];
 
   # This value determines the Home Manager release that your
