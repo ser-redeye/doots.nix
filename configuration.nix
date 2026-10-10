@@ -103,14 +103,14 @@
   users.users."redeye" = {
     isNormalUser = true;
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [
-    #  thunderbird
-    ];
+    shell = pkgs.zsh;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKB01VUy8fCwhf/BENnS8oQR2E00lzvjuBEgrlnUy+Bn redeye-ed25519@dionysus"
       "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBAojt3e0zk8eI1k5LMZPR2a4VF+sC7brjLFmxDuHKmwhmjN4QwOdTO6OUQ1eGX39zvHGEP26JLgNyeuHQXF9T1g= termius-bio@hermes"
     ];
   };
+  # Enable ZSH
+  programs.zsh.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
@@ -119,7 +119,7 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     ## Core Utils
-    git zsh neovim
+    git neovim
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
