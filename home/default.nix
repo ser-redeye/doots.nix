@@ -39,6 +39,7 @@
     ./programs/zoxide.nix
     ./programs/yazi
     ./programs/fzf.nix
+    ./programs/stylua.nix
   ];
 
   # This value determines the Home Manager release that your
