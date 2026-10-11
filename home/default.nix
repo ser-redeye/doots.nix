@@ -37,6 +37,7 @@
     ./programs/starship.nix
     ./programs/delta
     ./programs/zoxide.nix
+    ./programs/yazi
     ./programs/fzf.nix
   ];
 
