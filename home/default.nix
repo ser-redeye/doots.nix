@@ -32,7 +32,7 @@
   ];
 
   imports = [
-    ./programs/zsh.nix
+    ./programs/zsh
     ./programs/git.nix
     ./programs/starship.nix
     ./programs/delta
