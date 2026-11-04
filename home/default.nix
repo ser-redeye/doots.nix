@@ -5,15 +5,6 @@
   home.homeDirectory = "/home/redeye";
   # Enables home-manager modules to add Shell support for all supported shells.
   home.shell.enableShellIntegration = true;
-  # Set global environment variables
-  # NOTE: home-manager's `programs.<shell>.enable` to be `true` for this to work
-  # automatically.
-  # Refer to [HM FAQ 10.2 Session Variables](https://nix-community.github.io/home-manager/faq/session-variables.html#_why_are_the_session_variables_not_set)
-  home.sessionVariables = {
-    # editor
-    EDITOR = "nvim";
-    VISUAL = "nvim";
-  };
 
   xdg = {
     # Let home-manager manage XDG
@@ -40,6 +31,7 @@
     ./programs/yazi
     ./programs/fzf.nix
     ./programs/stylua.nix
+    ./programs/neovim
   ];
 
   # This value determines the Home Manager release that your

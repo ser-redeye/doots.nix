@@ -112,6 +112,19 @@
   # Enable ZSH
   programs.zsh.enable = true;
 
+  # Enable nix-ld, which enables support to run unpatched dynamic binaries on
+  # nixos. This is needed with the current Neovim configuration, which let's
+  # mason's prebuilt binaries and blink.cmp's prebuild library run.
+  #
+  # TODO: Relook if this is needed after the neovim rework, refer to neovim's README.
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      # marksman (.NET) loads libicu at runtime
+      icu
+    ];
+  };
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -119,7 +132,7 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     ## Core Utils
-    git neovim
+    git neovim unzip
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
