@@ -31,6 +31,7 @@
     ./programs/yazi
     ./programs/fzf.nix
     ./programs/stylua.nix
+    ./programs/markdownlint-cli2
     ./programs/neovim
   ];
 
