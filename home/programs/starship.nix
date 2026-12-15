@@ -6,14 +6,10 @@
     enable = true;
     enableZshIntegration = true;
 
-    # TODO: After upgrading Home Manager to a release that provides this
-    # option, enable validation of the generated starship.toml by adding:
-    # validateFiles = {
-    #   config = true;
-    # };
-    # This uses the JSON schema bundled with programs.starship.package and
-    # check-jsonschema;. Rebuild the configuration afterward and fix any
-    # reported schema errors.
+    # Validates the generated starship.toml against the JSON schema bundled with
+    # the package using check-jsonschema at build time. Fix the failure instead of
+    # turning this off.
+    validateFiles.config = true;
 
     settings = {
       # Get editor completions based on the config schema.
