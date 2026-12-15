@@ -2,15 +2,17 @@
   description = "A flake for building Hestia";
 
   inputs = {
-    # NixOS 25.05 stable source
-    # nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    # NixOS 25.05 unstable source, for cutting edge software.
-    # NOTE: I currently need latest packages, but later might need to consider
-    # moving to a stable release for updates stability.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # NixOS 26.11 stable source
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    # NixOS unstable source, for cutting edge software.
+    # nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     # home-manager, used for managing user packages & configuration
     home-manager = {
-      url = "github:nix-community/home-manager";
+      # release - tracks NixOS 26.11 packages
+      url = "github:nix-community/home-manager/release-26.11";
+      # master - tracks NixOS unstable packages
+      # url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
