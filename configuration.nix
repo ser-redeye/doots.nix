@@ -133,6 +133,8 @@
   environment.systemPackages = with pkgs; [
     ## Core Utils
     git neovim unzip
+    ## SysAdmin
+    gptfdisk pciutils lshw
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
