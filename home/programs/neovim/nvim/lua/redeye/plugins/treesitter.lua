@@ -29,6 +29,7 @@ return {
         "lua",
         "luadoc",
         "markdown",
+        "nix",
         "vim",
         "vimdoc",
         "xml",

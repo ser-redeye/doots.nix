@@ -53,6 +53,7 @@ return {
     formatters_by_ft = {
       lua = { "stylua" },
       markdown = { "mdformat" },
+      nix = { "nixfmt" },
     },
     -- Set the log level. Use `:ConformInfo` to see the location of the log file.
     log_level = vim.log.levels.ERROR,

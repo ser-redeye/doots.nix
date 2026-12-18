@@ -30,5 +30,10 @@
         }
       ];
     };
+
+    # `nix fmt`: nixfmt over every .nix file, through treefmt.
+    formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree.override {
+      settings.formatter.nixfmt.excludes = [ "hardware-configuration.nix" ];
+    };
   };
 }

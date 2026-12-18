@@ -16,6 +16,7 @@ return {
 
     lint.linters_by_ft = {
       markdown = { "markdownlint-cli2" },
+      nix = vim.fn.executable("statix") == 1 and { "statix" } or nil,
     }
 
     -- Per Linter configuration

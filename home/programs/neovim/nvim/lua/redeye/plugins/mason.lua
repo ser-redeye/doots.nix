@@ -19,6 +19,9 @@ return {
   {
     "williamboman/mason.nvim",
     opts = {
+      -- mason's bin/ goes after Nix tools on PATH, so leftover mason copies
+      -- can't shadow Nix.
+      PATH = vim.g.nix_tools and "append" or "prepend",
       ui = {
         icons = {
           package_installed = "✓",
@@ -110,15 +113,30 @@ return {
         "lua-language-server",
         "marksman",
         "rust-analyzer",
+        {
+          "nil",
+          condition = function()
+            return not vim.g.nix_tools and vim.fn.executable("cargo") == 1
+          end,
+        },
         -- DAPs
         -- Linters
         "markdownlint-cli2", -- Markdown Linter, needs NPM
+        {
+          "statix",
+          condition = function()
+            return not vim.g.nix_tools and vim.fn.executable("cargo") == 1
+          end,
+        },
         -- Formatters
         "stylua", -- lua formatter
         "mdformat", -- Markdown formatter, needs python
-
-        -- you can do conditional installing
-        -- { 'gopls', condition = function() return vim.fn.executable('go') == 1  end },
+        {
+          "nixfmt",
+          condition = function()
+            return not vim.g.nix_tools
+          end,
+        },
       },
     },
   },

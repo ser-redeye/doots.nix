@@ -14,6 +14,10 @@ in
     # instead of writing to nvim's init.lua, which wpuld collide with our
     # symlink below.
     sideloadInitLua = true;
+    # The Lua config also runs on hosts without Nix, where mason installs
+    # the Nix language tools. This tells it they come from extraPackages here,
+    # so mason leaves them alone and nixd is used instead of nil
+    initLua = "vim.g.nix_tools = true";
     # Only on nvim's PATH.
     extraPackages = with pkgs; [ 
       # treesitter parser builds, telescope-fzf-native `make`
@@ -24,6 +28,12 @@ in
       nodejs
       # mason: mdformat (python venv + pip)
       python3
+      # Nix LSP
+      nixd
+      # Nix Formatter
+      nixfmt
+      # Nix linter
+      statix
     ];
   };
 
