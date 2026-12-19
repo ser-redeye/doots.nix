@@ -8,6 +8,8 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    # Every service & the shared modules.
+    ./services
   ];
 
   # Use the systemd-boot EFI boot loader.
