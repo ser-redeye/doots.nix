@@ -5,10 +5,10 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -20,7 +20,10 @@
   # Use compression on btrfs subvolumes
   fileSystems = {
     "/".options = [ "compress=zstd" ];
-    "/nix".options = [ "compress=zstd" "noatime" ];
+    "/nix".options = [
+      "compress=zstd"
+      "noatime"
+    ];
     "/home".options = [ "compress=zstd" ];
     "/swap".options = [ "noatime" ];
   };
@@ -35,13 +38,18 @@
   };
 
   # Create and use a swapfile of 24GB
-  swapDevices = [{
-    device = "/swap/swapfile";
-    size = 24*1024;
-  }];
+  swapDevices = [
+    {
+      device = "/swap/swapfile";
+      size = 24 * 1024;
+    }
+  ];
 
   # Enable the Flakes feature and the accompanying new nix command-line tool
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   networking.hostName = "hestia";
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -102,7 +110,10 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."redeye" = {
     isNormalUser = true;
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     shell = pkgs.zsh;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKB01VUy8fCwhf/BENnS8oQR2E00lzvjuBEgrlnUy+Bn redeye-ed25519@dionysus"
@@ -132,9 +143,13 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     ## Core Utils
-    git neovim unzip
+    git
+    neovim
+    unzip
     ## SysAdmin
-    gptfdisk pciutils lshw
+    gptfdisk
+    pciutils
+    lshw
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

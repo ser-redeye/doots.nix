@@ -17,23 +17,31 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      ...
+    }@inputs:
+    {
 
-    nixosConfigurations.hestia = nixpkgs.lib.nixosSystem {
-      modules = [
-        ./configuration.nix
-        home-manager.nixosModules.home-manager {
+      nixosConfigurations.hestia = nixpkgs.lib.nixosSystem {
+        modules = [
+          ./configuration.nix
+          home-manager.nixosModules.home-manager
+          {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = { inherit inputs; };
             home-manager.users.redeye = import ./home;
-        }
-      ];
-    };
+          }
+        ];
+      };
 
-    # `nix fmt`: nixfmt over every .nix file, through treefmt.
-    formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree.override {
-      settings.formatter.nixfmt.excludes = [ "hardware-configuration.nix" ];
+      # `nix fmt`: nixfmt over every .nix file, through treefmt.
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree.override {
+        settings.formatter.nixfmt.excludes = [ "hardware-configuration.nix" ];
+      };
     };
-  };
 }

@@ -44,7 +44,10 @@ in
 
       opener.edit = [
         {
-          run = lib.concatStrings [ "$" "{EDITOR:-nvim} %s" ];
+          run = lib.concatStrings [
+            "$"
+            "{EDITOR:-nvim} %s"
+          ];
           desc = "$EDITOR";
           for = "unix";
           block = true;
@@ -76,13 +79,19 @@ in
       mgr.prepend_keymap = [
         # Diff selected vs hovered entry using git.
         {
-          on = [ "<A-d>" "<Enter>" ];
+          on = [
+            "<A-d>"
+            "<Enter>"
+          ];
           run = "plugin diff";
           desc = "Diff selected vs hovered";
         }
         ## Diff selected vs hovered entry using nvim diff mode
         {
-          on = [ "<A-d>" "n" ];
+          on = [
+            "<A-d>"
+            "n"
+          ];
           run = ''plugin diff -- "nvim -d {left} {right}"'';
           desc = "Diff selected vs hovered (nvim)";
         }
@@ -102,19 +111,28 @@ in
         }
         # Reset toggle-pane effect.
         {
-          on = [ "T" "r" ];
+          on = [
+            "T"
+            "r"
+          ];
           run = "plugin toggle-pane reset";
           desc = "Reset toggle-pane changes";
         }
         # Toggle preview pane's full zoom.
         {
-          on = [ "T" "p" ];
+          on = [
+            "T"
+            "p"
+          ];
           run = "plugin toggle-pane max-preview";
           desc = "Toggle preview pane's zoom";
         }
         # Toggle current pane's full zoom.
         {
-          on = [ "T" "c" ];
+          on = [
+            "T"
+            "c"
+          ];
           run = "plugin toggle-pane max-current";
           desc = "Toggle current pane's zoom";
         }
@@ -170,11 +188,23 @@ in
         package = yatline;
         setup = true;
         settings = {
-          section_separator = { open = ""; close = ""; };
-          part_separator = { open = ""; close = ""; };
-          inverse_separator = { open = ""; close = ""; };
+          section_separator = {
+            open = "";
+            close = "";
+          };
+          part_separator = {
+            open = "";
+            close = "";
+          };
+          inverse_separator = {
+            open = "";
+            close = "";
+          };
 
-          padding = { inner = 1; outer = 1; };
+          padding = {
+            inner = 1;
+            outer = 1;
+          };
 
           style_a = {
             bg = "white";
@@ -185,8 +215,14 @@ in
               un_set = "brightred";
             };
           };
-          style_b = { bg = "brightblack"; fg = "brightwhite"; };
-          style_c = { bg = "black"; fg = "brightwhite"; };
+          style_b = {
+            bg = "brightblack";
+            fg = "brightwhite";
+          };
+          style_c = {
+            bg = "black";
+            fg = "brightwhite";
+          };
 
           permissions_t_fg = "green";
           permissions_r_fg = "yellow";
@@ -195,48 +231,126 @@ in
           permissions_s_fg = "white";
 
           tab_width = 20;
-          selected = { icon = "󰻭"; fg = "yellow"; };
-          copied = { icon = ""; fg = "green"; };
-          cut = { icon = ""; fg = "red"; };
-          files = { icon = ""; fg = "blue"; };
-          filtereds = { icon = ""; fg = "magenta"; };
-          total = { icon = "󰮍"; fg = "yellow"; };
-          success = { icon = ""; fg = "green"; };
-          failed = { icon = ""; fg = "red"; };
+          selected = {
+            icon = "󰻭";
+            fg = "yellow";
+          };
+          copied = {
+            icon = "";
+            fg = "green";
+          };
+          cut = {
+            icon = "";
+            fg = "red";
+          };
+          files = {
+            icon = "";
+            fg = "blue";
+          };
+          filtereds = {
+            icon = "";
+            fg = "magenta";
+          };
+          total = {
+            icon = "󰮍";
+            fg = "yellow";
+          };
+          success = {
+            icon = "";
+            fg = "green";
+          };
+          failed = {
+            icon = "";
+            fg = "red";
+          };
 
           show_background = true;
           display_header_line = true;
           display_status_line = true;
-          component_positions = [ "header" "tab" "status" ];
+          component_positions = [
+            "header"
+            "tab"
+            "status"
+          ];
 
           header_line = {
             left = {
-              section_a = [ { type = "line"; name = "tabs"; } ];
+              section_a = [
+                {
+                  type = "line";
+                  name = "tabs";
+                }
+              ];
               section_b = [ ];
               section_c = [ ];
             };
             right = {
-              section_a = [ { type = "string"; name = "date"; params = [ "%A, %d %B %Y" ]; } ];
-              section_b = [ { type = "string"; name = "date"; params = [ "%X" ]; } ];
+              section_a = [
+                {
+                  type = "string";
+                  name = "date";
+                  params = [ "%A, %d %B %Y" ];
+                }
+              ];
+              section_b = [
+                {
+                  type = "string";
+                  name = "date";
+                  params = [ "%X" ];
+                }
+              ];
               section_c = [ ];
             };
           };
 
           status_line = {
             left = {
-              section_a = [ { type = "string"; name = "tab_mode"; } ];
-              section_b = [ { type = "string"; name = "hovered_size"; } ];
+              section_a = [
+                {
+                  type = "string";
+                  name = "tab_mode";
+                }
+              ];
+              section_b = [
+                {
+                  type = "string";
+                  name = "hovered_size";
+                }
+              ];
               section_c = [
-                { type = "string"; name = "hovered_path"; }
-                { type = "coloreds"; name = "count"; }
+                {
+                  type = "string";
+                  name = "hovered_path";
+                }
+                {
+                  type = "coloreds";
+                  name = "count";
+                }
               ];
             };
             right = {
-              section_a = [ { type = "string"; name = "cursor_position"; } ];
-              section_b = [ { type = "string"; name = "cursor_percentage"; } ];
+              section_a = [
+                {
+                  type = "string";
+                  name = "cursor_position";
+                }
+              ];
+              section_b = [
+                {
+                  type = "string";
+                  name = "cursor_percentage";
+                }
+              ];
               section_c = [
-                { type = "string"; name = "hovered_file_extension"; params = [ true ]; }
-                { type = "coloreds"; name = "permissions"; }
+                {
+                  type = "string";
+                  name = "hovered_file_extension";
+                  params = [ true ];
+                }
+                {
+                  type = "coloreds";
+                  name = "permissions";
+                }
               ];
             };
           };

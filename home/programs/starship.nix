@@ -98,9 +98,9 @@
       # Shows current git status.
       git_status = {
         conflicted = "🏳";
-        ahead = ''⇡''${count}'';
-        behind = ''⇣''${count}'';
-        diverged = ''⇕⇡''${ahead_count}⇣''${behind_count}'';
+        ahead = "⇡\${count}";
+        behind = "⇣\${count}";
+        diverged = "⇕⇡\${ahead_count}⇣\${behind_count}";
         up_to_date = "";
         untracked = "？";
         stashed = "🖫 ";
@@ -147,13 +147,16 @@
           "python2"
         ];
         detect_extensions = [ "py" ];
-        version_format = ''v''${raw}'';
+        version_format = "v\${raw}";
       };
 
       # Shows nodejs project and version.
       nodejs = {
         format = "via [ Node.js $version](bold green) ";
-        detect_files = [ "package.json" ".node-version" ];
+        detect_files = [
+          "package.json"
+          ".node-version"
+        ];
         detect_folders = [ "node_modules" ];
       };
 

@@ -19,7 +19,7 @@ in
     # so mason leaves them alone and nixd is used instead of nil
     initLua = "vim.g.nix_tools = true";
     # Only on nvim's PATH.
-    extraPackages = with pkgs; [ 
+    extraPackages = with pkgs; [
       # treesitter parser builds, telescope-fzf-native `make`
       gcc
       gnumake
@@ -39,5 +39,6 @@ in
 
   # Out-of-store symlink so th dir stays writable: lazy.nvim rewrites
   # lazy-lock.json, and the config can be edited in place.
-  xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink "${nix-configs}/home/programs/neovim/nvim";
+  xdg.configFile."nvim".source =
+    config.lib.file.mkOutOfStoreSymlink "${nix-configs}/home/programs/neovim/nvim";
 }
