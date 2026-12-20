@@ -61,8 +61,12 @@ in
     # retired instead of deleting them, so the number is never handed out again
     # (files it left behind would otherwise belong to the next service).
     hestia.registry = {
-      ports = { };
-      ids = { };
+      ports = {
+        actual = 10001;
+      };
+      ids = {
+        actual = 40001;
+      };
     };
 
     assertions = [
