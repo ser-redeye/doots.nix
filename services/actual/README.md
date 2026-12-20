@@ -51,4 +51,7 @@ Set in `default.nix` with `lib.mkForce`:
 
 ## Notes
 
-Anything unusual, and why.
+`server-files` and `user-files` are declared as state directories in `default.nix`.
+With a static user, the nixpkgs module makes systemd require them before Actual
+has created them, so without that a fresh install fails to start (226/NAMESPACE).
+The comment there has the details. Remove it once the module is fixed.
