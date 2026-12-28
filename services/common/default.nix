@@ -6,5 +6,6 @@
   imports = [
     ./registry.nix
     ./hardening.nix
+    ./secrets-management
   ];
 }

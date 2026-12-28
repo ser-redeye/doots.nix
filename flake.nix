@@ -15,6 +15,17 @@
       # url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # sops-nix, decrypts secrets on the host
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # The encrypted secrets, in a private repo. `doots-secrets` is an SSH alias.
+    secrets = {
+      url = "git+ssh://git@doots-secrets/ser-redeye/doots-secrets.nix.git";
+      flake = false;
+    };
   };
 
   outputs =
@@ -22,6 +33,8 @@
       self,
       nixpkgs,
       home-manager,
+      sops-nix,
+      secrets,
       ...
     }@inputs:
     {
@@ -29,6 +42,8 @@
       nixosConfigurations.hestia = nixpkgs.lib.nixosSystem {
         modules = [
           ./configuration.nix
+          sops-nix.nixosModules.sops
+          { hestia.secrets.source = secrets; }
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
@@ -38,6 +53,16 @@
           }
         ];
       };
+
+      # `nix flake check` runs these too. The result is cached until something
+      # they use changes; `--no-build` skips them.
+      checks.x86_64-linux =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        in
+        {
+          secrets = import ./tests/secrets.nix { inherit pkgs sops-nix; };
+        };
 
       # `nix fmt`: nixfmt over every .nix file, through treefmt.
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree.override {

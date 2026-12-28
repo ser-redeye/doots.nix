@@ -40,7 +40,45 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "secrets": "secrets",
+        "sops-nix": "sops-nix"
+      }
+    },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798541797,
+        "narHash": "sha256-D5CAuPR5RYcP5dSdz8n8pa8lFi8RZ1a0sj3/nne6lcI=",
+        "ref": "refs/heads/main",
+        "rev": "6436e95f81da61cefc112acdc3daadb78fe6c752",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@doots-secrets/ser-redeye/doots-secrets.nix.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@doots-secrets/ser-redeye/doots-secrets.nix.git"
+      }
+    },
+    "sops-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796704025,
+        "narHash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "rev": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "type": "github"
       }
     }
   },

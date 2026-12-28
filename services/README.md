@@ -73,6 +73,11 @@ Write each answer into the service record.
   and the exception goes in the record.
 - **Reachability:** Listen on `127.0.0.1` on the port from `common/registry.nix`,
   or on a Unix socket. Never on all interfaces.
+- **Secrets:** Declared in the service's own module with `sops.secrets`, and
+  passed as a systemd credential where the service can read a file. Never a
+  value, or a path to a readable file, in this repository. How to add, change
+  and remove one is in the
+  [secrets guide](/services/common/secrets-management/README.md).
 - **Versions:** Stateful software has its major pinned explicitly,
   e.g. `pkgs.postgresql_18`, not the module default. Container images are pinned
   by digest, never a floating tag.
@@ -136,7 +141,9 @@ One line on what it is, and what data it holds.
 - **Shared Data:** each dataset under `/srv`, and whether the service is the
   writer or read-only
 - **Shared Dependencies:** engine, major, database/instance name
-- **Secrets:** which, and how they're delivered
+- **Secrets:** for each one, its name, how it's delivered (credential, owned
+  file, or environment variable with a reason), and how to rotate it, or
+  "can't be rotated" and why. Never a value.
 
 ## Review
 
