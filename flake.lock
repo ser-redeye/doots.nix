@@ -48,11 +48,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1798541797,
-        "narHash": "sha256-D5CAuPR5RYcP5dSdz8n8pa8lFi8RZ1a0sj3/nne6lcI=",
+        "lastModified": 1798706348,
+        "narHash": "sha256-8ZvqV0gjLyMIfU8AK5TNKm3RRU56pP1oDRUnZWv+naA=",
         "ref": "refs/heads/main",
-        "rev": "6436e95f81da61cefc112acdc3daadb78fe6c752",
-        "revCount": 1,
+        "rev": "e1e14c2e36d4ea9ac07ce3a4d19625caff5cbcb4",
+        "revCount": 2,
         "type": "git",
         "url": "ssh://git@doots-secrets/ser-redeye/doots-secrets.nix.git"
       },

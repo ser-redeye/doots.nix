@@ -9,5 +9,6 @@
 
     # Services, one line each. Removing a service means removing its line.
     ./actual
+    ./wealthfolio
   ];
 }

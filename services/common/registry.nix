@@ -63,9 +63,11 @@ in
     hestia.registry = {
       ports = {
         actual = 10001;
+        wealthfolio = 10002;
       };
       ids = {
         actual = 40001;
+        wealthfolio = 40002;
       };
     };
 
